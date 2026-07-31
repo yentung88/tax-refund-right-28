@@ -101,7 +101,9 @@ button, select, input { font: inherit; }
   font-size: 1.55rem;
 }
 
-.reset-button {
+.action-buttons { display: flex; gap: 10px; }
+
+.reset-button, .print-button {
   border: 1px solid #c7d3df;
   border-radius: 999px;
   background: var(--white);
@@ -113,9 +115,11 @@ button, select, input { font: inherit; }
   transition: border-color 160ms ease, background 160ms ease;
 }
 
+.print-button { border-color: var(--navy); background: var(--navy); color: var(--white); }
 .reset-button:hover { border-color: var(--blue); background: #f0f7fb; }
+.print-button:hover { border-color: var(--blue); background: var(--blue); }
 
-.reset-button:focus-visible, select:focus-visible, input:focus-visible {
+.reset-button:focus-visible, .print-button:focus-visible, select:focus-visible, input:focus-visible {
   outline: 3px solid rgba(45, 111, 159, 0.24);
   outline-offset: 2px;
 }
@@ -306,9 +310,17 @@ button, select, input { font: inherit; }
   box-shadow: 0 0 0 3px var(--green), 0 0 0 8px rgba(52, 119, 91, 0.13);
 }
 
-.marker-label, .marker-date { display: block; white-space: nowrap; }
-.marker-label { font-size: 0.75rem; font-weight: 900; }
-.marker-date { margin-top: 4px; color: var(--muted); font-size: 0.75rem; }
+.marker-label, .marker-date {
+  position: absolute;
+  left: 0;
+  display: block;
+  width: 100%;
+  white-space: nowrap;
+}
+.marker-label { top: -38px; font-size: 0.75rem; font-weight: 900; }
+.marker-date { top: -19px; color: var(--muted); font-size: 0.75rem; }
+.timeline-marker.today .marker-label { top: 32px; }
+.timeline-marker.today .marker-date { top: 53px; }
 
 .timeline-caption {
   display: flex;
@@ -383,7 +395,17 @@ footer p { margin: 0; }
   .scope-note { grid-template-columns: 1fr; }
 }
 
+@media print {
+  @page { size: A4; margin: 10mm; }
+  body { background: #fff; }
+  .hero-inner { padding: 28px 0 58px; }
+  .page-shell { width: 100%; margin-top: -34px; }
+  .input-panel, .result-panel, .timeline-panel, .law-panel { break-inside: avoid; page-break-inside: avoid; box-shadow: none; }
+  .action-buttons, .empty-state { display: none !important; }
+  .result-panel { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  select, input { border-color: #8596a5; background: #fff; }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .period-bar, .reset-button { transition: none; }
+  .period-bar, .reset-button, .print-button { transition: none; }
 }

@@ -20,8 +20,8 @@ type Decision = {
 };
 
 const REFORM_DATE = dateFromIso("2021-12-19");
-const TAXPAYER_CUTOFF = dateFromIso("2016-12-19");
-const TRANSITION_START = dateFromIso("2016-12-20");
+const TAXPAYER_CUTOFF = dateFromIso("2016-12-18");
+const TRANSITION_START = dateFromIso("2016-12-19");
 const PRE_REFORM_END = dateFromIso("2021-12-18");
 const GOVERNMENT_TRANSITION_END = dateFromIso("2036-12-18");
 
@@ -248,7 +248,10 @@ export function RefundRightTool() {
         <section className="input-panel" aria-labelledby="input-title">
           <div className="section-heading">
             <div><p className="step-label">STEP 01</p><h2 id="input-title">輸入案件條件</h2></div>
-            {(attribution || paymentDate) && <button className="reset-button" type="button" onClick={reset}>重新輸入</button>}
+            <div className="action-buttons">
+              {(attribution || paymentDate) && <button className="reset-button" type="button" onClick={reset}>重新輸入</button>}
+              <button className="print-button" type="button" onClick={() => window.print()}>列印</button>
+            </div>
           </div>
           <div className="form-grid">
             <label className="field">
@@ -312,7 +315,7 @@ export function RefundRightTool() {
           </div>
           <div className="scope-note">
             <strong>使用提醒</strong>
-            <p>本結果不處理行政法院實體確定判決、第28條第7項明知違法繳納、利息計算、欠稅抵繳或混合歸責等問題。正式案件仍應依完整卷證及最新法令個案認定。</p>
+            <p>本結果不處理稅捐稽徵法第28條第3項(行政法院實體確定判決)及第7項(行為人明知無納稅義務)規定之情形。正式案件仍應依完整卷證及最新法令個案認定。</p>
           </div>
         </section>
 
