@@ -68,6 +68,51 @@ button, select, input { font: inherit; }
   line-height: 1.9;
 }
 
+.pwa-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.connection-badge, .installed-badge, .ios-install-hint, .install-button {
+  min-height: 38px;
+  border-radius: 999px;
+  padding: 8px 13px;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.connection-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.1);
+  color: #e5f4f7;
+}
+
+.connection-badge > span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #7ce0b8;
+  box-shadow: 0 0 0 4px rgba(124, 224, 184, 0.13);
+}
+
+.connection-badge.offline > span { background: #ffd47a; box-shadow: 0 0 0 4px rgba(255, 212, 122, 0.13); }
+.installed-badge { border: 1px solid rgba(124, 224, 184, 0.45); color: #b9f3da; }
+.ios-install-hint { border: 1px solid rgba(255, 255, 255, 0.2); color: #d7e7ed; }
+.install-button {
+  border: 1px solid #ffffff;
+  background: #ffffff;
+  color: var(--navy);
+  cursor: pointer;
+}
+.install-button:hover { background: #eaf6fa; }
+.install-button:focus-visible { outline: 3px solid rgba(255, 255, 255, 0.35); outline-offset: 2px; }
+
 .page-shell {
   width: min(1160px, calc(100% - 40px));
   margin: -38px auto 0;
@@ -104,6 +149,8 @@ button, select, input { font: inherit; }
 .action-buttons { display: flex; gap: 10px; }
 
 .reset-button, .print-button {
+  width: 106px;
+  min-height: 42px;
   border: 1px solid #c7d3df;
   border-radius: 999px;
   background: var(--white);
@@ -317,8 +364,8 @@ button, select, input { font: inherit; }
   width: 100%;
   white-space: nowrap;
 }
-.marker-label { top: -38px; font-size: 0.75rem; font-weight: 900; }
-.marker-date { top: -19px; color: var(--muted); font-size: 0.75rem; }
+.marker-label { top: -48px; font-size: 0.75rem; font-weight: 900; }
+.marker-date { top: -28px; color: var(--muted); font-size: 0.75rem; }
 .timeline-marker.today .marker-label { top: 32px; }
 .timeline-marker.today .marker-date { top: 53px; }
 
@@ -369,15 +416,21 @@ button, select, input { font: inherit; }
 .scope-note p { margin: 0; color: #655b45; font-size: 0.88rem; line-height: 1.75; }
 
 footer {
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
+  display: grid;
+  gap: 12px;
   padding: 26px 4px 0;
   color: #6d7785;
   font-size: 0.76rem;
 }
 
 footer p { margin: 0; }
+.footer-notes { display: flex; justify-content: space-between; gap: 20px; }
+.copyright {
+  border-top: 1px solid var(--border);
+  padding-top: 11px;
+  text-align: center;
+  letter-spacing: 0.02em;
+}
 
 @media (max-width: 760px) {
   .hero-inner { padding: 52px 0 72px; }
@@ -391,19 +444,59 @@ footer p { margin: 0; }
   .timeline-stage { height: 186px; margin-inline: 8px; }
   .timeline-marker { width: 112px; }
   .marker-date { white-space: normal; }
-  .timeline-caption, footer { flex-direction: column; }
+  .timeline-caption, .footer-notes { flex-direction: column; }
   .scope-note { grid-template-columns: 1fr; }
+  .pwa-controls { align-items: flex-start; }
+  .ios-install-hint { width: 100%; border-radius: 12px; line-height: 1.5; }
 }
 
 @media print {
-  @page { size: A4; margin: 10mm; }
-  body { background: #fff; }
-  .hero-inner { padding: 28px 0 58px; }
-  .page-shell { width: 100%; margin-top: -34px; }
-  .input-panel, .result-panel, .timeline-panel, .law-panel { break-inside: avoid; page-break-inside: avoid; box-shadow: none; }
-  .action-buttons, .empty-state { display: none !important; }
-  .result-panel { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  select, input { border-color: #8596a5; background: #fff; }
+  @page { size: A4 portrait; margin: 6mm; }
+  html, body { width: 100%; background: #fff; font-size: 9.5pt; line-height: 1.35; }
+  .hero { display: none !important; }
+  .page-shell { width: 100%; margin: 0; padding: 0; }
+  .input-panel, .result-panel, .timeline-panel, .law-panel {
+    margin-top: 6px; padding: 10px 12px; border-radius: 9px; box-shadow: none;
+    break-inside: avoid; page-break-inside: avoid;
+  }
+  .action-buttons, .empty-state, .footer-notes { display: none !important; }
+  .section-heading { margin-bottom: 7px; }
+  .step-label, .eyebrow { font-size: 8pt; }
+  .section-heading h2, .law-heading h2 { margin-top: 2px; font-size: 15pt; }
+  .form-grid { gap: 10px; margin-top: 7px; }
+  .field { gap: 2px; }
+  .field select, .field input { min-height: 30px; border-color: #8596a5; padding: 3px 7px; background: #fff; }
+  .field small { font-size: 7.5pt; }
+  .result-panel { grid-template-columns: 1fr 76px; gap: 10px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .result-copy h2 { margin-bottom: 5px; font-size: 28pt; }
+  .result-copy > p:not(.step-label, .rule-label) { line-height: 1.4; }
+  .basis-chip { margin-top: 5px; padding: 3px 7px; font-size: 8pt; }
+  .result-metric { width: 70px; min-height: 70px; border-radius: 50%; }
+  .result-metric span { font-size: 30pt; }
+  .timeline-panel { padding-bottom: 8px; }
+  .timeline-heading h3 { font-size: 11pt; }
+  .context-note, .status-badge { font-size: 8pt; }
+  .status-badge { padding: 3px 7px; }
+  .timeline-stage { height: 88px; margin: 24px 45px 0; }
+  .track, .period-bar { top: 42px; height: 0 !important; background: none !important; border-top: 7px solid #a7b3bf !important; border-radius: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .period-bar { border-top-color: #1769aa !important; }
+  .period-bar.expired-bar { border-top-color: #b3262e !important; }
+  .timeline-marker { top: 29px; width: 112px; font-size: 8pt; }
+  .marker-label { top: -42px; }
+  .marker-date { top: -24px; }
+  .timeline-marker.today .marker-label { top: 25px; }
+  .timeline-marker.today .marker-date { top: 42px; }
+  .marker-dot { background: #fff !important; border: 3px solid #102a43 !important; box-shadow: none !important; }
+  .timeline-caption { padding: 5px 8px; font-size: 8.5pt; }
+  .law-panel { margin-top: 6px; }
+  .law-heading > p:last-child { margin-top: 2px; font-size: 8pt; line-height: 1.4; }
+  .law-grid { gap: 8px; margin-top: 6px; }
+  .law-grid article { padding: 7px 9px; }
+  .law-grid h3 { margin: 2px 0; font-size: 10pt; }
+  .law-grid p, .scope-note { font-size: 8.5pt; line-height: 1.4; }
+  .scope-note { margin-top: 6px; padding: 6px 8px; }
+  footer { display: block; padding-top: 5px; }
+  .copyright { display: block !important; padding-top: 4px; font-size: 7.5pt; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

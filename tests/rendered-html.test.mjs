@@ -33,5 +33,7 @@ test("renders the refund-right decision tool", async () => {
   assert.match(html, /錯誤是否可歸責於政府機關/);
   assert.match(html, /稅款實際繳納日期/);
   assert.match(html, /法條說明/);
+  assert.match(html, /manifest\.webmanifest/);
+  assert.match(html, /苗栗縣政府稅務局 Don Huang/);
   assert.doesNotMatch(html, /codex-preview|react-loading-skeleton/i);
 });

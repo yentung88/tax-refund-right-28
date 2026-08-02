@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { PwaControls } from "./PwaControls";
 
 type Attribution = "" | "taxpayer" | "government";
 type ResultKind = "blocked" | "ten" | "fifteen";
@@ -197,7 +198,7 @@ function Timeline({ decision, today }: { decision: Decision; today: Date }) {
         <div className="track" />
         <div className={`period-bar ${expired ? "expired-bar" : "active-bar"}`} style={{ width: `${activeWidth}%` }} />
         <TimelineMarker position={0} tone="navy" label={start.getTime() === decision.paymentDate.getTime() ? "繳納／起算日" : "起算日"} date={start} />
-        {reformPosition !== undefined ? <TimelineMarker position={reformPosition} tone="gold" label="修法施行" date={REFORM_DATE} align="center" /> : null}
+        {reformPosition !== undefined ? <TimelineMarker position={reformPosition} tone="gold today" label="修法施行" date={REFORM_DATE} align="center" /> : null}
         {hasStarted && !expired ? <TimelineMarker position={todayPosition} tone="today" label="今天" date={today} align="center" /> : null}
         <TimelineMarker position={100} tone={expired ? "red" : "green"} label="申請截止日" date={end} align="right" />
       </div>
@@ -241,6 +242,7 @@ export function RefundRightTool() {
           <p className="kicker">稅捐稽徵法第28條</p>
           <h1>退稅請求權期間判斷工具</h1>
           <p className="hero-copy">選擇錯誤歸責對象並輸入稅款繳納日期，即時呈現不得申請、10年或15年的適用結果與具體申請期間。</p>
+          <PwaControls />
         </div>
       </header>
 
@@ -320,8 +322,11 @@ export function RefundRightTool() {
         </section>
 
         <footer>
-          <p>依110年12月19日生效之稅捐稽徵法第28條設計</p>
-          <p>本頁為輔助判斷工具，不取代稅捐稽徵機關的個案審查。</p>
+          <div className="footer-notes">
+            <p>依110年12月19日生效之稅捐稽徵法第28條設計</p>
+            <p>本頁為輔助判斷工具，不取代稅捐稽徵機關的個案審查。</p>
+          </div>
+          <p className="copyright">© 2026 苗栗縣政府稅務局 Don Huang All rights reserved.</p>
         </footer>
       </div>
     </main>
